@@ -1,124 +1,143 @@
-// src/App.jsx
-import React, { useState, useEffect } from "react";
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
-import Layout from "./layout/Layout";
-import Home from "./pages/Home";
-import About from "./pages/About";
-import Skills from "./pages/Skills";
-import Projects from "./pages/Projects";
-import Gaming from "./pages/Gaming";
-import Resume from "./pages/Resume";
-import Contact from "./pages/Contact";
+import { useEffect, useRef } from "react";
+import { BrowserRouter as Router, useLocation, useNavigate } from "react-router-dom";
+import Scene from "./experience/Scene";
+import { resolveSegment } from "./experience/sections";
+import { navFlags } from "./experience/navFlags";
+import { ScrollTrigger, scrollToSection } from "./experience/smoothScroll";
+import { measureSections } from "./experience/scrollState";
+import { useIsMobile } from "./components/kit";
+import { useUI } from "./store/useUI";
+import Intro from "./components/Intro";
+import Nav from "./components/Nav";
+import Cursor from "./components/Cursor";
+import SEO from "./components/SEO";
+import Hero from "./sections/Hero";
+import About from "./sections/About";
+import Skills from "./sections/Skills";
+import Work from "./sections/Work";
+import Arena from "./sections/Arena";
+import Journey from "./sections/Journey";
+import Contact from "./sections/Contact";
+import { socialLinks } from "./data/socialLinks";
+import { resumeData } from "./data/resume";
 
-import LoadingScreen from "./components/intro/LoadingScreen";
-import IntroShowcase from "./components/intro/IntroShowcase";
-import EnterWorldTransition from "./components/intro/EnterWorldTransition";
+function Footer() {
+  return (
+    <footer className="relative z-10 border-t border-white/10 bg-void/80 backdrop-blur-xl">
+      <div className="container-x flex flex-col items-start justify-between gap-6 py-8 sm:flex-row sm:items-center">
+        <div>
+          <p className="font-display text-sm font-semibold text-ink">
+            {socialLinks.fullName}
+          </p>
+          <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.2em] text-mute">
+            © {new Date().getFullYear()} · Visakhapatnam, IN
+          </p>
+        </div>
 
-import CursorGlow from "./components/interactions/CursorGlow";
-import ScrollProgress from "./components/interactions/ScrollProgress";
-import CommandPalette from "./components/interactions/CommandPalette";
-import AchievementToast from "./components/interactions/AchievementToast";
-import SoundToggle from "./components/interactions/SoundToggle";
-import ThemeSwitcher from "./components/interactions/ThemeSwitcher";
-import ScrollToTop from "./ScrollToTop.jsx";
-import Footer from "./components/ui/Footer";
-import "./index.css";
+        <div className="flex flex-wrap items-center gap-6 font-mono text-[11px] uppercase tracking-[0.2em] text-mute">
+          <a href={socialLinks.github} target="_blank" rel="noreferrer" className="transition-colors hover:text-jade">
+            GitHub
+          </a>
+          <a href={socialLinks.linkedin} target="_blank" rel="noreferrer" className="transition-colors hover:text-jade">
+            LinkedIn
+          </a>
+          <a href={socialLinks.instagram} target="_blank" rel="noreferrer" className="transition-colors hover:text-jade">
+            Instagram
+          </a>
+          <a href={resumeData.pdfPath} target="_blank" rel="noreferrer" className="transition-colors hover:text-jade">
+            Resume
+          </a>
+          <button
+            type="button"
+            onClick={() => scrollToSection("hero")}
+            className="rounded-full border border-white/15 px-3.5 py-1.5 text-ink transition-colors hover:border-jade hover:text-jade"
+          >
+            Back to top
+          </button>
+        </div>
+      </div>
+    </footer>
+  );
+}
 
-import { usePortfolioStore } from "./store/usePortfolioStore";
+function Experience() {
+  const mobile = useIsMobile();
+  const scrollReady = useUI((s) => s.scrollReady);
+  const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const didInitialRoute = useRef(false);
 
-export default function App() {
-  const [introState, setIntroState] = useState("loading"); // "loading" | "showcase" | "entering" | "entered"
-  const triggerUnlock = usePortfolioStore((state) => state.triggerUnlock);
-
-  // Check if intro has already been seen in this session
   useEffect(() => {
-    const hasSeen = localStorage.getItem("introSeen");
-    if (hasSeen) {
-      setIntroState("showcase");
-    }
+    measureSections();
+    ScrollTrigger.refresh();
+    let active = true;
+    document.fonts?.ready.then(() => {
+      if (!active) return;
+      measureSections();
+      ScrollTrigger.refresh();
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
-  const handleLoadingFinish = () => {
-    setIntroState("showcase");
-  };
+  useEffect(() => {
+    if (!scrollReady) return;
+    const segment = pathname.replace(/^\/+|\/+$/g, "").split("/")[0] || "";
+    const target = resolveSegment(segment);
 
-  const handleSkipIntro = () => {
-    localStorage.setItem("introSeen", "true");
-    setIntroState("entered");
-    triggerUnlock("system_boot");
-  };
+    if (!target) {
+      navigate("/", { replace: true });
+      return;
+    }
 
-  const handleEnterWorld = () => {
-    setIntroState("entering");
-  };
+    if (pathname !== target.path) {
+      navigate(target.path, { replace: true });
+    }
 
-  const handleTransitionComplete = () => {
-    localStorage.setItem("introSeen", "true");
-    setIntroState("entered");
-    triggerUnlock("system_boot");
-  };
+    if (navFlags.skipRouteScroll) {
+      navFlags.skipRouteScroll = false;
+      didInitialRoute.current = true;
+      return;
+    }
+
+    if (!didInitialRoute.current) {
+      didInitialRoute.current = true;
+      if (target.id !== "hero") {
+        requestAnimationFrame(() => scrollToSection(target.id, { immediate: true }));
+      }
+      return;
+    }
+
+    scrollToSection(target.id);
+  }, [pathname, scrollReady, navigate]);
 
   return (
     <>
-      {/* PHASE 1: Loading Screen */}
-      {introState === "loading" && (
-        <LoadingScreen onFinish={handleLoadingFinish} onSkip={handleSkipIntro} />
-      )}
-
-      {/* PHASE 2: Intro Showcase */}
-      {introState === "showcase" && (
-        <IntroShowcase onEnter={handleEnterWorld} onSkip={handleSkipIntro} />
-      )}
-
-      {/* PHASE 3: Enter Zoro World Transition */}
-      {introState === "entering" && (
-        <EnterWorldTransition onComplete={handleTransitionComplete} />
-      )}
-
-      {/* PHASE 4: Main Website */}
-      {introState === "entered" && (
-        <Router>
-          <ScrollToTop />
-          <CursorGlow />
-          <ScrollProgress />
-          <CommandPalette />
-          <AchievementToast />
-
-          {/* Floating audio and color settings dashboard (Bottom-Left) */}
-          <div className="fixed bottom-6 left-6 z-50 flex items-center space-x-3 pointer-events-none">
-            <SoundToggle />
-            <ThemeSwitcher />
-          </div>
-
-          <Routes>
-            <Route path="/" element={<Layout />}>
-              {/* Main lowercase routes */}
-              <Route index element={<Home />} />
-              <Route path="about" element={<About />} />
-              <Route path="skills" element={<Skills />} />
-              <Route path="projects" element={<Projects />} />
-              <Route path="gaming" element={<Gaming />} />
-              <Route path="resume" element={<Resume />} />
-              <Route path="contact" element={<Contact />} />
-
-              {/* Compatibility redirects — old capitalized routes */}
-              <Route path="About" element={<Navigate to="/about" replace />} />
-              <Route path="onSkills" element={<Navigate to="/skills" replace />} />
-              <Route path="Skills" element={<Navigate to="/skills" replace />} />
-              <Route path="Projects" element={<Navigate to="/projects" replace />} />
-              <Route path="Gaming" element={<Navigate to="/gaming" replace />} />
-              <Route path="Resume" element={<Navigate to="/resume" replace />} />
-              <Route path="Testimonials" element={<Navigate to="/" replace />} />
-              <Route path="Contact" element={<Navigate to="/contact" replace />} />
-
-              {/* Wildcard — anything unknown goes Home */}
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Route>
-          </Routes>
-
-          <Footer />
-        </Router>
-      )}
+      <SEO />
+      <Scene mobile={mobile} />
+      <div className="grain" aria-hidden="true" />
+      <Intro />
+      <Cursor />
+      <Nav />
+      <main className="relative z-10">
+        <Hero />
+        <About />
+        <Skills />
+        <Work />
+        <Arena />
+        <Journey />
+        <Contact />
+      </main>
+      <Footer />
     </>
+  );
+}
+
+export default function App() {
+  return (
+    <Router>
+      <Experience />
+    </Router>
   );
 }
