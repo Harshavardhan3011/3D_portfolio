@@ -11,7 +11,7 @@ const PROFILE_IMG = "/assets/profile/harsha.jpg";
 
 /* ── Floating badge row ──────────────────────────────────────── */
 const BADGES = [
-  { icon: "💻", text: "React Developer" },
+  { icon: "💻", text: "AI Full Stack Developer" },
   { icon: "🎨", text: "UI/UX Designer" },
   { icon: "🎮", text: "Gamer Identity" },
   { icon: "⚡", text: "Tailwind CSS" },
@@ -22,8 +22,8 @@ const BADGES = [
 /* ── Quick Identity Cards ────────────────────────────────────── */
 const QUICK_CARDS = [
   { icon: "💻", title: "Developer Mode", desc: "React · Python · Full Stack", path: "/about", color: "#00ff88", border: "border-emerald-500/30" },
-  { icon: "🧠", title: "Skill Matrix", desc: "18+ Skills · CS Core · Tools", path: "/skills", color: "#06b6d4", border: "border-cyan-500/30" },
-  { icon: "🚀", title: "Project Missions", desc: "HRMS · 3D Portfolio · Apps", path: "/projects", color: "#a78bfa", border: "border-violet-500/30" },
+  { icon: "🧠", title: "Skill Matrix", desc: "Project-backed skills · CS Core · Tools", path: "/skills", color: "#06b6d4", border: "border-cyan-500/30" },
+  { icon: "🚀", title: "Project Missions", desc: "AI · Full Stack · Automation", path: "/projects", color: "#a78bfa", border: "border-violet-500/30" },
   { icon: "🎮", title: "Gaming Arena", desc: "Free Fire · Horror · Ghost", path: "/gaming", color: "#f97316", border: "border-orange-500/30" },
   { icon: "📄", title: "Resume Scanner", desc: "Education · Skills · Download", path: "/resume", color: "#fbbf24", border: "border-yellow-500/30" },
 ];
@@ -31,8 +31,8 @@ const QUICK_CARDS = [
 /* ── Cyber Control Center ────────────────────────────────────── */
 const DASHBOARD_ITEMS = [
   { icon: "👤", label: "Profile Loaded", status: "ACTIVE", color: "#00ff88" },
-  { icon: "🧠", label: "Skill Matrix", status: "18 NODES", color: "#06b6d4" },
-  { icon: "🚀", label: "Projects", status: "5 READY", color: "#a78bfa" },
+  { icon: "🧠", label: "Skill Matrix", status: "SKILLS", color: "#06b6d4" },
+  { icon: "🚀", label: "Projects", status: `${projects.length} TRACKED`, color: "#a78bfa" },
   { icon: "🎮", label: "Gaming Arena", status: "ONLINE", color: "#f97316" },
   { icon: "📄", label: "Resume Scanner", status: "READY", color: "#fbbf24" },
   { icon: "📩", label: "Contact Terminal", status: "LIVE", color: "#34d399" },
@@ -148,7 +148,7 @@ export default function Home() {
               <MotionWrapper delay={0.35} yOffset={20}>
                 <div className="space-y-2">
                   <p className="font-mono text-sm md:text-base text-emerald-400 font-bold uppercase tracking-wider">
-                    ⚡ Full Stack Developer &amp; Product Designer
+                    ⚡ AI Full Stack Developer
                   </p>
                   <p className="text-emerald-600 font-mono text-xs uppercase tracking-widest">
                     ⚔️ Developer by Skill. Gamer by Passion.
@@ -174,8 +174,8 @@ export default function Home() {
               <MotionWrapper delay={0.6} yOffset={20}>
                 <div className="flex flex-wrap gap-6 justify-center lg:justify-start pt-2">
                   {[
-                    { v: "5+", l: "Projects" },
-                    { v: "18+", l: "Skills" },
+                    { v: String(projects.length), l: "Projects" },
+                    { v: "25", l: "Skills" },
                     { v: "8+", l: "Games" },
                     { v: "2026", l: "Graduate" },
                   ].map(s => (
@@ -222,7 +222,7 @@ export default function Home() {
                     >
                       <img
                         src={PROFILE_IMG}
-                        alt="Harsha Vardhan — Full Stack Developer"
+                        alt="Harsha Vardhan — AI Full Stack Developer"
                         className="w-full h-full object-cover object-top"
                         onError={(e) => {
                           e.currentTarget.style.display = "none";
@@ -310,7 +310,7 @@ export default function Home() {
                       // IDENTITY_CARD_LOADED
                     </div>
                     <h2 className="font-orbitron text-base font-black text-white">V. HARSHA VARDHAN</h2>
-                    <p className="font-mono text-[9px] text-emerald-400 mt-1">Full Stack Developer · B.Tech CSE 2026</p>
+                    <p className="font-mono text-[9px] text-emerald-400 mt-1">AI Full Stack Developer · B.Tech CSE 2026</p>
                   </div>
                 </div>
               </MotionWrapper>
@@ -474,7 +474,7 @@ export default function Home() {
                           className="font-mono text-[7px] uppercase px-2 py-0.5 rounded border tracking-wider"
                           style={{ color: p.accentColor, borderColor: `${p.accentColor}44`, background: `${p.accentColor}11` }}
                         >
-                          ✅ {p.status}
+                          {p.status}
                         </span>
                         <span className="font-mono text-[7px] text-gray-600 ml-auto">{p.year}</span>
                       </div>
