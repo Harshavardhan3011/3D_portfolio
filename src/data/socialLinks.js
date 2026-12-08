@@ -6,7 +6,7 @@ export const socialLinks = {
   phoneHref: "tel:+919182889794",
   email: "harshavardhanvesalapu1@gmail.com",
   emailHref: "mailto:harshavardhanvesalapu1@gmail.com",
-  instagram: "https://www.instagram.com/itz_roronoa_zoro___?igsh=b2ZkYnExcDI2ZnJ0",
+  instagram: "https://www.instagram.com/itz_roronoa_zoro___/",
   linkedin: "https://www.linkedin.com/in/harshavardhanv",
   github: "https://github.com/Harshavardhan3011",
   name: "Harsha Vardhan",
