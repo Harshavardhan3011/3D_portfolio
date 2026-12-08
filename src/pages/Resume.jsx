@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { projects } from "../data/projects";
 import { resumeData } from "../data/resume";
 import MotionWrapper from "../components/animation/MotionWrapper";
 import NeonButton from "../components/ui/NeonButton";
@@ -87,7 +88,7 @@ export default function Resume() {
               <span className="text-emerald-400">SCANNER</span>
             </h1>
             <p className="text-gray-500 font-mono text-xs mt-3 uppercase tracking-widest">
-              📄 Vesalapu Harsha Vardhan · Full Stack Developer · B.Tech CSE 2026
+              📄 Vesalapu Harsha Vardhan · AI Full Stack Developer · B.Tech CSE 2026
             </p>
           </div>
         </MotionWrapper>
@@ -247,6 +248,7 @@ export default function Resume() {
               </div>
             </MotionWrapper>
 
+            <div className="rounded-2xl p-6 border border-emerald-900/40 bg-black/30"><h3 className="text-emerald-400 font-mono text-xs mb-3">INDEPENDENT DEVELOPMENT EXPERIENCE</h3><p className="text-sm text-gray-300">Self-directed project development and GitHub publishing. Building AI applications, full-stack products and automation; seeking an AI Full Stack Developer role.</p><h3 className="text-emerald-400 font-mono text-xs mt-5 mb-3">VOLUNTEER EXPERIENCE</h3><div className="border-l border-emerald-500/40 pl-3 mb-5"><p className="text-sm font-bold text-white">Future Makers Hub | Founding Cohort 2026</p><p className="text-xs text-emerald-300 mt-1">Community Team · Volunteer cohort appointment</p><p className="text-xs text-gray-400 mt-1">Aug 24, 2026 - Feb 23, 2027 (scheduled term)</p><p className="text-xs text-gray-300 mt-2">Selected for a volunteer community role focused on engagement, outreach, peer support and collaboration.</p></div><h3 className="text-emerald-400 font-mono text-xs mt-5 mb-3">CERTIFICATIONS &amp; WORKSHOPS</h3><ul className="space-y-3"><li className="rounded-lg border border-emerald-900/40 p-3"><p className="text-sm font-bold text-white">Programming Foundations with Python</p><p className="text-xs text-gray-300 mt-1">NxtWave CCBP 4.0 Academy · Oct 25, 2026</p><p className="text-xs text-emerald-400 mt-1">Course achievement</p></li><li className="rounded-lg border border-emerald-900/40 p-3"><p className="text-sm font-bold text-white">Build Your Own AI Vision Chatbot</p><p className="text-xs text-gray-300 mt-1">NxtWave Academy · Oct 14, 2026</p><p className="text-xs text-emerald-400 mt-1">Project completion</p></li><li className="rounded-lg border border-emerald-900/40 p-3"><p className="text-sm font-bold text-white">Cloud and DevOps Workshop</p><p className="text-xs text-gray-300 mt-1">LearnDepth &amp; Skill Nebula · Aug 16, 2026</p><p className="text-xs text-emerald-400 mt-1">Workshop participation</p></li><li className="rounded-lg border border-emerald-900/40 p-3"><p className="text-sm font-bold text-white">Build and Launch Your MVP</p><p className="text-xs text-gray-300 mt-1">NxtWave Academy · May 20, 2026</p><p className="text-xs text-emerald-400 mt-1">Project completion</p></li><li className="rounded-lg border border-emerald-900/40 p-3"><p className="text-sm font-bold text-white">Introduction to Databases</p><p className="text-xs text-gray-300 mt-1">NxtWave CCBP 4.0 Academy · Oct 11, 2025</p><p className="text-xs text-emerald-400 mt-1">Course achievement</p></li><li className="rounded-lg border border-emerald-900/40 p-3"><p className="text-sm font-bold text-white">AWS Educate Introduction to Cloud 101</p><p className="text-xs text-gray-300 mt-1">AWS · Sep 2025</p><p className="text-xs text-emerald-400 mt-1">Training badge</p></li><li className="rounded-lg border border-emerald-900/40 p-3"><p className="text-sm font-bold text-white">Build Your Own Responsive Website</p><p className="text-xs text-gray-300 mt-1">NxtWave CCBP 4.0 Academy · Aug 28, 2024</p><p className="text-xs text-emerald-400 mt-1">Course achievement</p></li><li className="rounded-lg border border-emerald-900/40 p-3"><p className="text-sm font-bold text-white">Build Your Own Static Website</p><p className="text-xs text-gray-300 mt-1">NxtWave CCBP 4.0 Academy · Aug 20, 2024</p><p className="text-xs text-emerald-400 mt-1">Course achievement</p></li><li className="rounded-lg border border-emerald-900/40 p-3"><p className="text-sm font-bold text-white">Cybersecurity Roles and Operating System Security</p><p className="text-xs text-gray-300 mt-1">edX · Apr 2024</p><p className="text-xs text-emerald-400 mt-1">Course credential</p></li></ul><a className="text-emerald-400 text-xs" href="https://www.linkedin.com/in/harshavardhanv/recent-activity/all/" target="_blank" rel="noreferrer">View LinkedIn activity and certificate posts</a></div>
             {/* Projects summary */}
             <MotionWrapper delay={0.3} yOffset={20}>
               <div
@@ -254,14 +256,14 @@ export default function Resume() {
                 style={{ background: "rgba(6,21,13,0.5)", border: "1px solid rgba(0,255,136,0.12)" }}
               >
                 <h3 className="font-mono text-[9px] text-emerald-500 uppercase tracking-widest mb-4">
-                  🚀 // PROJECTS_DEPLOYED
+                  🚀 // PROJECTS_TRACKED
                 </h3>
                 <div className="space-y-2">
-                  {["HRMS (React + Tailwind)", "3D Gamer Portfolio (React + Three.js + Tailwind)", "Personal Portfolio (React + Tailwind)", "Feedback Form (React + Formik)", "To Do List App (React)"].map((p, i) => (
-                    <div key={p} className="flex items-center gap-3 font-mono text-[10px]">
+                  {projects.map((p, i) => (
+                    <div key={p.slug} className="flex items-center gap-3 font-mono text-[10px]">
                       <span className="text-emerald-500 font-black">{String(i + 1).padStart(2, "0")}.</span>
-                      <span className="text-gray-300">{p}</span>
-                      <span className="ml-auto text-[7px] font-black text-emerald-500">✅</span>
+                      <span className="text-gray-300">{p.title}</span>
+                      <span className="ml-auto text-[7px] font-black text-emerald-500">{p.status}</span>
                     </div>
                   ))}
                 </div>

@@ -13,6 +13,323 @@ import todo1 from "../layout/Layout-cards/Images/Todo1.png";
 import todo2 from "../layout/Layout-cards/Images/Todo2.png";
 
 export const projects = [
+{
+  "slug": "researchmind",
+  "title": "RESEARCHMIND",
+  "shortDesc": "Academic paper discovery and PDF analysis",
+  "desc": "Academic paper discovery and PDF analysis. Hybrid retrieval and structured study comparison. Evidence-linked research gap hypotheses and report generation.",
+  "features": [
+    "Academic paper discovery and PDF analysis",
+    "Hybrid retrieval and structured study comparison",
+    "Evidence-linked research gap hypotheses and report generation"
+  ],
+  "tech": [
+    "React",
+    "FastAPI",
+    "Python",
+    "SQLite",
+    "RAG"
+  ],
+  "images": [],
+  "link": null,
+  "github": "https://github.com/Harshavardhan3011/RESEARCHMIND",
+  "year": 2026,
+  "type": "AI / ML",
+  "status": "Completed",
+  "featured": true,
+  "emoji": "◆",
+  "accentColor": "#00ff88",
+  "next": "Integrated academic release; future direction: broader evaluation and source coverage."
+},
+{
+  "slug": "janaseva",
+  "title": "JANASEVA AI",
+  "shortDesc": "Government scheme and certificate discovery",
+  "desc": "Government scheme and certificate discovery. Official-source explanations and application links. Citizen workspace and source-validation administration.",
+  "features": [
+    "Government scheme and certificate discovery",
+    "Official-source explanations and application links",
+    "Citizen workspace and source-validation administration"
+  ],
+  "tech": [
+    "AI",
+    "Web APIs"
+  ],
+  "images": [],
+  "link": null,
+  "github": "https://github.com/Harshavardhan3011/JANASEVA-AI",
+  "year": 2026,
+  "type": "AI / ML",
+  "status": "In Progress",
+  "featured": true,
+  "emoji": "◆",
+  "accentColor": "#00ff88",
+  "next": "Expanding verified regional coverage and production ingestion."
+},
+{
+  "slug": "risklens",
+  "title": "RiskLens AI",
+  "shortDesc": "Synthetic transaction generation and validation",
+  "desc": "Synthetic transaction generation and validation. Explainable rule-based alerts and authenticated analyst API. Case workflows and immutable audit history.",
+  "features": [
+    "Synthetic transaction generation and validation",
+    "Explainable rule-based alerts and authenticated analyst API",
+    "Case workflows and immutable audit history"
+  ],
+  "tech": [
+    "React",
+    "Node.js",
+    "PostgreSQL",
+    "Prisma",
+    "Python"
+  ],
+  "images": [],
+  "link": null,
+  "github": "https://github.com/Harshavardhan3011/Risklen-ai",
+  "year": 2026,
+  "type": "AI / ML",
+  "status": "In Progress",
+  "featured": false,
+  "emoji": "◆",
+  "accentColor": "#00ff88",
+  "next": "Prototype implementation; further operational testing and deployment validation."
+},
+{
+  "slug": "dragon-up",
+  "title": "Dragon Up",
+  "shortDesc": "Gaming community interface, news and guild management",
+  "desc": "Gaming community interface, news and guild management. YouTube integration and administrative modules. Migration preview with isolated staging schema.",
+  "features": [
+    "Gaming community interface, news and guild management",
+    "YouTube integration and administrative modules",
+    "Migration preview with isolated staging schema"
+  ],
+  "tech": [
+    "Next.js",
+    "React",
+    "PostgreSQL",
+    "Prisma"
+  ],
+  "images": [],
+  "link": null,
+  "github": "https://github.com/Harshavardhan3011/Dragon_community",
+  "year": 2026,
+  "type": "Web App",
+  "status": "In Progress",
+  "featured": false,
+  "emoji": "◆",
+  "accentColor": "#00ff88",
+  "next": "Data migration, integration configuration and production verification remain."
+},
+{
+  "slug": "skill-gap",
+  "title": "SkillGap Analyzer",
+  "shortDesc": "Resume and job description skill extraction",
+  "desc": "Resume and job description skill extraction. Weighted match scoring and missing-skill prioritization. Learning roadmap and analysis history.",
+  "features": [
+    "Resume and job description skill extraction",
+    "Weighted match scoring and missing-skill prioritization",
+    "Learning roadmap and analysis history"
+  ],
+  "tech": [
+    "Python",
+    "Flask",
+    "SQLite"
+  ],
+  "images": [],
+  "link": null,
+  "github": "https://github.com/Harshavardhan3011/skill_Gap_Analyzer",
+  "year": 2026,
+  "type": "AI / ML",
+  "status": "Completed",
+  "featured": false,
+  "emoji": "◆",
+  "accentColor": "#00ff88",
+  "next": "Working rule-based application; potential future semantic matching."
+},
+{
+  "slug": "placement",
+  "title": "Student Placement Prediction",
+  "shortDesc": "Student registration and interview evaluation",
+  "desc": "Student registration and interview evaluation. Placement probability and recommendations. Analytics and model metrics.",
+  "features": [
+    "Student registration and interview evaluation",
+    "Placement probability and recommendations",
+    "Analytics and model metrics"
+  ],
+  "tech": [
+    "React",
+    "Node.js",
+    "Express",
+    "Python"
+  ],
+  "images": [],
+  "link": null,
+  "github": "https://github.com/Harshavardhan3011/placement-prediction",
+  "year": 2026,
+  "type": "AI / ML",
+  "status": "Completed",
+  "featured": false,
+  "emoji": "◆",
+  "accentColor": "#00ff88",
+  "next": "Implemented full-stack application; future model validation."
+},
+{
+  "slug": "mystery",
+  "title": "AI Mystery Room",
+  "shortDesc": "AI-generated mystery cases",
+  "desc": "AI-generated mystery cases. Clue discovery, hints and scoring. Backend validation and unit tests.",
+  "features": [
+    "AI-generated mystery cases",
+    "Clue discovery, hints and scoring",
+    "Backend validation and unit tests"
+  ],
+  "tech": [
+    "React",
+    "Express",
+    "MongoDB",
+    "Gemini"
+  ],
+  "images": [],
+  "link": null,
+  "github": "https://github.com/Harshavardhan3011/ai-mystery-room",
+  "year": 2026,
+  "type": "AI / ML",
+  "status": "In Progress",
+  "featured": false,
+  "emoji": "◆",
+  "accentColor": "#00ff88",
+  "next": "Live integration and production configuration require verification."
+},
+{
+  "slug": "macrosnap",
+  "title": "MacroSnap",
+  "shortDesc": "Meal photo or text interpretation",
+  "desc": "Meal photo or text interpretation. Conversation context. WhatsApp summary integration.",
+  "features": [
+    "Meal photo or text interpretation",
+    "Conversation context",
+    "WhatsApp summary integration"
+  ],
+  "tech": [
+    "Python",
+    "Streamlit",
+    "Gemini",
+    "Twilio"
+  ],
+  "images": [],
+  "link": null,
+  "github": "https://github.com/Harshavardhan3011/ai-chatbot",
+  "year": 2026,
+  "type": "AI / ML",
+  "status": "Completed",
+  "featured": false,
+  "emoji": "◆",
+  "accentColor": "#00ff88",
+  "next": "Documented application; external integrations require configured credentials."
+},
+{
+  "slug": "novaedge",
+  "title": "NovaEdge Academy",
+  "shortDesc": "Responsive academy website",
+  "desc": "Responsive academy website. Program tracks and course catalog. Inquiry forms and reusable components.",
+  "features": [
+    "Responsive academy website",
+    "Program tracks and course catalog",
+    "Inquiry forms and reusable components"
+  ],
+  "tech": [
+    "Next.js",
+    "TypeScript",
+    "Tailwind CSS"
+  ],
+  "images": [],
+  "link": null,
+  "github": "https://github.com/Harshavardhan3011/NovaEdge",
+  "year": 2026,
+  "type": "Web App",
+  "status": "Completed",
+  "featured": false,
+  "emoji": "◆",
+  "accentColor": "#00ff88",
+  "next": "Frontend implementation; backend integration is a possible extension."
+},
+{
+  "slug": "studybot",
+  "title": "StudyBot Notifications",
+  "shortDesc": "Recurring task scheduling",
+  "desc": "Recurring task scheduling. Desktop and Telegram notifications. Priority and history management.",
+  "features": [
+    "Recurring task scheduling",
+    "Desktop and Telegram notifications",
+    "Priority and history management"
+  ],
+  "tech": [
+    "Python",
+    "SQLite",
+    "APScheduler"
+  ],
+  "images": [],
+  "link": null,
+  "github": "https://github.com/Harshavardhan3011/StudyBot_notifications",
+  "year": 2026,
+  "type": "Tool",
+  "status": "Completed",
+  "featured": false,
+  "emoji": "◆",
+  "accentColor": "#00ff88",
+  "next": "Documented scheduler implementation; future enhancements optional."
+},
+{
+  "slug": "ryu",
+  "title": "Ryu Instagram Notify",
+  "shortDesc": "Profile monitoring and Discord notifications",
+  "desc": "Profile monitoring and Discord notifications. Media relay and duplicate handling.",
+  "features": [
+    "Profile monitoring and Discord notifications",
+    "Media relay and duplicate handling"
+  ],
+  "tech": [
+    "Python",
+    "Discord"
+  ],
+  "images": [],
+  "link": null,
+  "github": "https://github.com/Harshavardhan3011/Ryu_insta_notify",
+  "year": 2026,
+  "type": "Tool",
+  "status": "Completed",
+  "featured": false,
+  "emoji": "◆",
+  "accentColor": "#00ff88",
+  "next": "Documented bot implementation; ongoing integration reliability depends on external services."
+},
+{
+  "slug": "rudra",
+  "title": "RUDRA Discord Bot",
+  "shortDesc": "Modular command and event architecture",
+  "desc": "Modular command and event architecture. Server management and security modules. Database abstraction.",
+  "features": [
+    "Modular command and event architecture",
+    "Server management and security modules",
+    "Database abstraction"
+  ],
+  "tech": [
+    "TypeScript",
+    "Discord.js",
+    "SQLite"
+  ],
+  "images": [],
+  "link": null,
+  "github": "https://github.com/Harshavardhan3011/Rudrabot-god-mode",
+  "year": 2026,
+  "type": "Tool",
+  "status": "In Progress",
+  "featured": false,
+  "emoji": "◆",
+  "accentColor": "#00ff88",
+  "next": "Boilerplate and modules; end-to-end command coverage needs verification."
+},
   {
     slug: "3d-portfolio",
     title: "3D Gamer × Developer Portfolio",
@@ -31,10 +348,10 @@ export const projects = [
     tech: ["React", "Vite", "Tailwind CSS", "Three.js", "React Three Fiber", "Drei", "Framer Motion", "GSAP"],
     images: [portfolioImg],
     link: "https://3-d-portfolio-zeta-seven.vercel.app/",
-    github: null,
+    github: "https://github.com/Harshavardhan3011/3D_portfolio",
     year: 2025,
     type: "3D Portfolio",
-    status: "Latest",
+    status: "Completed",
     featured: true,
     emoji: "🌐",
     accentColor: "#00ff88",
@@ -55,7 +372,7 @@ export const projects = [
     tech: ["React", "Tailwind CSS", "Vite"],
     images: [hrms1, hrms2, hrms3, hrms4, hrms5, hrms6, hrms7],
     link: "https://human-resource-management-system-gold.vercel.app/login",
-    github: null,
+    github: "https://github.com/Harshavardhan3011/HRMS",
     year: 2025,
     type: "Web App",
     status: "Completed",
@@ -78,8 +395,8 @@ export const projects = [
     ],
     tech: ["React", "Tailwind CSS", "Vite"],
     images: [portfolioImg],
-    link: "https://3-d-portfolio-zeta-seven.vercel.app/",
-    github: null,
+    link: null,
+    github: "https://github.com/Harshavardhan3011/portfolio",
     year: 2025,
     type: "Portfolio",
     status: "Completed",
@@ -102,7 +419,7 @@ export const projects = [
     tech: ["React", "Formik", "Yup", "Bootstrap"],
     images: [group1, group2],
     link: "https://feedback-form-iota-fawn.vercel.app/",
-    github: null,
+    github: "https://github.com/Harshavardhan3011/Feedback_form",
     year: 2025,
     type: "Form / UI",
     status: "Completed",
@@ -125,7 +442,7 @@ export const projects = [
     tech: ["React", "Tailwind CSS"],
     images: [todo1, todo2],
     link: "https://to-do-list-nine-rosy-67.vercel.app/",
-    github: null,
+    github: "https://github.com/Harshavardhan3011/to_do_list",
     year: 2024,
     type: "Tool",
     status: "Completed",

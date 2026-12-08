@@ -228,13 +228,13 @@ export default function Skills() {
                               cx="22" cy="22" r="17" fill="none"
                               stroke={color}
                               strokeWidth="1.5"
-                              strokeDasharray={`${(skill.level / 100) * 106.8} 106.8`}
+                              strokeDasharray="106.8 106.8"
                               strokeLinecap="round"
                             />
                           </svg>
 
                           <span className="font-mono text-[8px] font-black" style={{ color }}>
-                            {skill.level}%
+                            {index + 1}
                           </span>
 
                           {/* Orbit selector lock marker */}
@@ -298,26 +298,6 @@ export default function Skills() {
                     <h3 className="font-orbitron text-2xl font-black text-white uppercase tracking-wider text-glow-green">
                       {selected.name}
                     </h3>
-                  </div>
-
-                  {/* Profit bar */}
-                  <div>
-                    <div className="flex justify-between font-mono text-[9px] mb-2">
-                      <span className="text-gray-400 uppercase tracking-widest">PRO LEVEL</span>
-                      <span className="font-extrabold" style={{ color: categoryColor(selected.category) }}>
-                        {selected.level}%
-                      </span>
-                    </div>
-                    <div className="w-full h-2 rounded-full bg-black/60 overflow-hidden border border-emerald-900/30">
-                      <div
-                        className="h-full rounded-full transition-all duration-700"
-                        style={{
-                          width: `${selected.level}%`,
-                          background: `linear-gradient(90deg, ${categoryColor(selected.category)}, #00ff88)`,
-                          boxShadow: `0 0 10px ${categoryColor(selected.category)}`,
-                        }}
-                      />
-                    </div>
                   </div>
 
                   {/* Core Description */}

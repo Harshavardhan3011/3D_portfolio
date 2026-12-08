@@ -70,7 +70,7 @@ function ProjectModal({ project: p, onClose }) {
           {/* Status row */}
           <div className="flex flex-wrap gap-2">
             {p.featured && <span className="font-mono text-[7px] font-black uppercase px-2 py-0.5 rounded bg-emerald-500 text-black">🔥 Featured</span>}
-            <span className="font-mono text-[7px] uppercase px-2 py-0.5 rounded border" style={{ color: p.accentColor, borderColor: `${p.accentColor}44`, background: `${p.accentColor}11` }}>✅ {p.status}</span>
+            <span className="font-mono text-[7px] uppercase px-2 py-0.5 rounded border" style={{ color: p.accentColor, borderColor: `${p.accentColor}44`, background: `${p.accentColor}11` }}>{p.status}</span>
             <span className="font-mono text-[7px] text-gray-500 ml-auto">{p.type} · {p.year}</span>
           </div>
 
@@ -93,6 +93,7 @@ function ProjectModal({ project: p, onClose }) {
             </div>
           )}
 
+          {p.next && <div><span className="font-mono text-[8px] uppercase text-emerald-400">// DEVELOPMENT_STATUS</span><p className="text-xs text-gray-300 mt-2">{p.next}</p></div>}
           {/* Tech */}
           <div>
             <span className="font-mono text-[8px] text-gray-500 uppercase tracking-widest block mb-2">// ⚙️ TECH_STACK</span>
@@ -172,7 +173,7 @@ function MissionCard({ project: p, onClick }) {
               className="font-mono text-[7px] uppercase px-2 py-0.5 rounded font-bold"
               style={{ color: p.accentColor, background: "rgba(0,0,0,0.85)", border: `1px solid ${p.accentColor}55` }}
             >
-              ✅ {p.status}
+              {p.status}
             </span>
           </div>
 
@@ -228,7 +229,7 @@ function MissionCard({ project: p, onClick }) {
 }
 
 /* ── Filter tabs ──────────────────────────────── */
-const FILTERS = ["All", "Web App", "Portfolio", "3D Portfolio", "Form / UI", "Tool"];
+const FILTERS = ["All", "AI / ML", "Web App", "Portfolio", "3D Portfolio", "Form / UI", "Tool"];
 
 /* ── Main Projects Page ───────────────────────── */
 export default function Projects() {
@@ -237,7 +238,7 @@ export default function Projects() {
 
   const filtered = filter === "All" ? projects : projects.filter(p => p.type === filter);
   const featured = projects.find(p => p.slug === "3d-portfolio");
-  const others = filtered.filter(p => p.slug !== "3d-portfolio");
+  const others = filter === "All" ? filtered.filter(p => p.slug !== "3d-portfolio") : filtered;
 
   return (
     <div
@@ -261,7 +262,7 @@ export default function Projects() {
               <span className="text-emerald-400">MISSIONS</span>
             </h1>
             <p className="text-gray-500 font-mono text-xs mt-3 uppercase tracking-widest">
-              🚀 5 Projects · React · Tailwind · Python · Three.js
+              🚀 {projects.length} Projects · AI · Full Stack · Automation
             </p>
           </div>
         </MotionWrapper>
@@ -291,7 +292,7 @@ export default function Projects() {
                   <div className="p-7 md:p-9 space-y-4">
                     <div className="flex flex-wrap gap-2">
                       <span className="font-mono text-[7px] font-black uppercase px-2 py-0.5 rounded bg-emerald-500 text-black">🔥 Featured</span>
-                      <span className="font-mono text-[7px] uppercase px-2 py-0.5 rounded border border-emerald-400/30 text-emerald-400 bg-emerald-950/20">⭐ Latest</span>
+                      <span className="font-mono text-[7px] uppercase px-2 py-0.5 rounded border border-emerald-400/30 text-emerald-400 bg-emerald-950/20">⭐ Showcase</span>
                       <span className="font-mono text-[7px] text-gray-500 ml-auto">2025</span>
                     </div>
                     <h2 className="font-orbitron text-xl md:text-2xl font-black text-white">

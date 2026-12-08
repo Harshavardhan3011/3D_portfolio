@@ -1,15 +1,14 @@
 // src/data/resume.js
 export const resumeData = {
   name: "Vesalapu Harsha Vardhan",
-  role: "Full Stack Developer & Product Designer",
+  role: "AI Full Stack Developer",
   email: "harshavardhanvesalapu1@gmail.com",
   location: "Gajuwaka, Visakhapatnam, AP — 530049",
   linkedin: "https://www.linkedin.com/in/harshavardhanv",
   github: "https://github.com/Harshavardhan3011",
   pdfPath: "/harsha_vardhan_resume.pdf",
 
-  summary:
-    "Passionate about building fast, clean, responsive, and accessible web applications. Skilled in front-end development with React, Tailwind CSS, JavaScript, and experienced in building modern UI systems. Strong foundation in C, Python, SQL/MySQL, OOP, DBMS, Git, GitHub, and Vercel deployment.",
+  summary: "Computer Science graduate and independent developer building full-stack applications, AI integrations, research tools and automation. My focus is practical, evidence-driven AI products with responsive interfaces, reliable APIs and structured data.",
 
   education: [
     {
@@ -17,8 +16,8 @@ export const resumeData = {
       degree: "B.Tech — Computer Science & Engineering",
       school: "Avanthi's ST Theressa Institute of Engineering & Technology",
       year: "2022 – 2026",
-      grade: "CGPA: 7.51",
-      status: "Pursuing",
+      grade: "CGPA: 7.6",
+      status: "Completed",
       desc:
         "Full-stack development, object-oriented programming, DBMS, data structures, algorithms, and modern web frameworks. Final-year project in portfolio system design.",
     },
@@ -43,16 +42,18 @@ export const resumeData = {
   ],
 
   skills: {
-    Frontend: ["React", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap"],
+    Frontend: ["Next.js", "TypeScript", "React", "JavaScript", "HTML5", "CSS3", "Tailwind CSS", "Bootstrap"],
     Programming: ["Python", "C"],
-    Database: ["SQL", "MySQL"],
+    Database: ["SQL", "MySQL", "PostgreSQL", "SQLite", "MongoDB", "Prisma"],
+    Backend: ["Node.js", "Express", "FastAPI", "Flask"],
+    AI: ["Gemini", "RAG", "Semantic retrieval", "AI API integration"],
     Tools: ["Git", "GitHub", "Vercel"],
     "CS Core": ["OOP", "DBMS", "Responsive Design", "Problem-solving"],
     "Soft Skills": ["Communication", "Adaptable", "Team Collaboration"],
   },
 
   achievements: [
-    { label: "Projects Delivered", value: "5+", emoji: "🚀" },
+    { label: "Projects Delivered", value: "17", emoji: "🚀" },
     { label: "Codes Solved (NxtWave)", value: "20+", emoji: "🧠" },
     { label: "Responsive Web Certs", value: "2", emoji: "📜" },
     { label: "SQL Certificate", value: "1", emoji: "🗄️" },
