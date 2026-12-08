@@ -41,13 +41,13 @@ export default function About() {
 
                 <div className="text-center mt-6 space-y-2">
                   <span className="inline-block px-2.5 py-0.5 rounded bg-emerald-950 text-emerald-400 font-mono text-[9px] uppercase border border-emerald-500/20">
-                    Full-Stack Engineer
+                    AI Full Stack Developer
                   </span>
                   <h3 className="text-xl font-bold font-mono text-white tracking-wide">
                     V. Harsha Vardhan
                   </h3>
                   <p className="text-xs text-gray-400 font-sans px-4">
-                    Passionate Full-Stack Developer crafting fast, clean, responsive, and accessible web systems.
+                    Computer Science graduate building independent AI-powered and full-stack projects, with a focus on practical applications, reliable APIs and thoughtful interfaces.
                   </p>
                 </div>
 
@@ -78,11 +78,11 @@ export default function About() {
                   </li>
                   <li className="flex justify-between border-b border-emerald-950/40 pb-1.5">
                     <span>STACK:</span>
-                    <span className="text-emerald-400">MERN • PYTHON • C</span>
+                    <span className="text-emerald-400">REACT • PYTHON • AI</span>
                   </li>
                   <li className="flex justify-between">
                     <span>GRADUATION:</span>
-                    <span className="text-emerald-400">2026 (B.TECH CSE)</span>
+                    <span className="text-emerald-400">2026 (B.TECH CSE, 7.6 CGPA)</span>
                   </li>
                 </ul>
               </GlassCard>
