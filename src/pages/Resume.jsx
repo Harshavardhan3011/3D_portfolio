@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { projects } from "../data/projects";
 import { resumeData } from "../data/resume";
 import MotionWrapper from "../components/animation/MotionWrapper";
 import NeonButton from "../components/ui/NeonButton";
@@ -87,7 +88,7 @@ export default function Resume() {
               <span className="text-emerald-400">SCANNER</span>
             </h1>
             <p className="text-gray-500 font-mono text-xs mt-3 uppercase tracking-widest">
-              📄 Vesalapu Harsha Vardhan · Full Stack Developer · B.Tech CSE 2026
+              📄 Vesalapu Harsha Vardhan · AI Full Stack Developer · B.Tech CSE 2026
             </p>
           </div>
         </MotionWrapper>
@@ -247,6 +248,7 @@ export default function Resume() {
               </div>
             </MotionWrapper>
 
+            <div className="rounded-2xl p-6 border border-emerald-900/40 bg-black/30"><h3 className="text-emerald-400 font-mono text-xs mb-3">INDEPENDENT DEVELOPMENT EXPERIENCE</h3><p className="text-sm text-gray-300">Self-directed project development and GitHub publishing. Building AI applications, full-stack products and automation; seeking an AI Full Stack Developer role.</p><h3 className="text-emerald-400 font-mono text-xs mt-5 mb-3">CERTIFICATIONS</h3><ul className="text-sm text-gray-300 space-y-2"><li>AWS Educate Introduction to Cloud 101 - Training Badge · AWS · Sep 2025</li><li>Cybersecurity Roles and Operating System Security · edX · Apr 2024</li></ul><a className="text-emerald-400 text-xs" href="https://www.linkedin.com/in/harshavardhanv/" target="_blank" rel="noreferrer">View LinkedIn credentials</a></div>
             {/* Projects summary */}
             <MotionWrapper delay={0.3} yOffset={20}>
               <div
@@ -254,14 +256,14 @@ export default function Resume() {
                 style={{ background: "rgba(6,21,13,0.5)", border: "1px solid rgba(0,255,136,0.12)" }}
               >
                 <h3 className="font-mono text-[9px] text-emerald-500 uppercase tracking-widest mb-4">
-                  🚀 // PROJECTS_DEPLOYED
+                  🚀 // PROJECTS_TRACKED
                 </h3>
                 <div className="space-y-2">
-                  {["HRMS (React + Tailwind)", "3D Gamer Portfolio (React + Three.js + Tailwind)", "Personal Portfolio (React + Tailwind)", "Feedback Form (React + Formik)", "To Do List App (React)"].map((p, i) => (
-                    <div key={p} className="flex items-center gap-3 font-mono text-[10px]">
+                  {projects.map((p, i) => (
+                    <div key={p.slug} className="flex items-center gap-3 font-mono text-[10px]">
                       <span className="text-emerald-500 font-black">{String(i + 1).padStart(2, "0")}.</span>
-                      <span className="text-gray-300">{p}</span>
-                      <span className="ml-auto text-[7px] font-black text-emerald-500">✅</span>
+                      <span className="text-gray-300">{p.title}</span>
+                      <span className="ml-auto text-[7px] font-black text-emerald-500">{p.status}</span>
                     </div>
                   ))}
                 </div>
