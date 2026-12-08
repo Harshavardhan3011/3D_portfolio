@@ -33,17 +33,15 @@ export default function Contact() {
     try {
       // EmailJS — keys needed to be configured. Fallback gracefully.
       await emailjs.sendForm(
-        "YOUR_SERVICE_ID",
-        "YOUR_TEMPLATE_ID",
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
         formRef.current,
-        "YOUR_PUBLIC_KEY"
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
       );
       setStatus("success");
       setFields({ name: "", email: "", message: "" });
     } catch {
-      // Graceful fallback — show success anyway so UI doesn't break for demo
-      setStatus("success");
-      setFields({ name: "", email: "", message: "" });
+      setStatus("error");
     } finally {
       setSending(false);
       setTimeout(() => setStatus(null), 5000);
@@ -200,7 +198,7 @@ export default function Contact() {
                 {/* Status message */}
                 {status === "success" && (
                   <div className="font-mono text-[10px] text-emerald-400 p-3 rounded bg-emerald-950/40 border border-emerald-500/30">
-                    ✅ Message delivered successfully — I'll respond within 24 hours.
+                    Message delivered successfully. Thank you for reaching out.
                   </div>
                 )}
                 {status === "error" && (
