@@ -14,6 +14,20 @@ const group2 = img("group2.png");
 const todo1 = img("Todo1.png");
 const todo2 = img("Todo2.png");
 
+
+// Illustrated covers are used only where a real screenshot is not available.
+const projectCover = (title, category, accent, modules, motif) => {
+  const esc = (value) => String(value).replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+  const art = {
+    chart: '<path d="M0 116 L35 95 62 105 101 48 137 70 180 12" fill="none" stroke="currentColor" stroke-width="5"/><path d="M0 116 L35 95 62 105 101 48 137 70 180 12 V140 H0Z" fill="currentColor" opacity=".12"/>',
+    research: '<circle cx="90" cy="70" r="30" fill="none" stroke="currentColor" stroke-width="3"/><path d="M90 40V0M90 100V140M60 70H10M120 70H170M68 48L30 10M112 92L150 130M112 48L150 10M68 92L30 130" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="90" cy="70" r="9"/><circle cx="90" cy="0" r="5"/><circle cx="170" cy="70" r="5"/><circle cx="10" cy="70" r="5"/><circle cx="90" cy="140" r="5"/></g>',
+    grid: '<g stroke="currentColor" stroke-width="2" fill="currentColor" fill-opacity=".1"><rect x="0" y="10" width="82" height="56" rx="7"/><rect x="98" y="10" width="82" height="56" rx="7"/><rect x="0" y="82" width="82" height="56" rx="7"/><rect x="98" y="82" width="82" height="56" rx="7"/></g><g stroke="currentColor" stroke-width="3"><path d="M18 38h46M116 38h46M18 110h46M116 110h46"/></g>',
+    dragon: '<path d="M90 4L166 42 148 105 90 142 32 105 14 42Z" fill="currentColor" fill-opacity=".1" stroke="currentColor" stroke-width="3"/><path d="M35 45L90 70 145 45 112 107 90 120 68 107Z" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="90" cy="70" r="8" fill="currentColor"/>'
+  };
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#07111b"/><stop offset="1" stop-color="#030609"/></linearGradient><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#ffffff" opacity=".045"/></pattern></defs><rect width="960" height="540" fill="url(#bg)"/><rect width="960" height="540" fill="url(#grid)"/><rect x="25" y="25" width="910" height="490" rx="22" fill="none" stroke="${accent}" stroke-opacity=".4"/><path d="M55 52h55M55 52v55M905 488h-55M905 488v-55" stroke="${accent}" stroke-width="3"/><text x="62" y="90" font-family="monospace" font-size="17" fill="${accent}" letter-spacing="2">PROJECT OVERVIEW / ILLUSTRATED</text><text x="62" y="161" fill="#f1f5f9" font-family="Arial,sans-serif" font-weight="700" font-size="${title.length>24?34:46}">${esc(title)}</text><text x="62" y="205" fill="#9ca9b5" font-family="monospace" font-size="20">${esc(category)}</text><g transform="translate(650 236) scale(1.2)" color="${accent}">${art[motif]}</g>${modules.map((label,i)=>`<g transform="translate(62 ${254+i*66})"><rect width="490" height="49" rx="8" fill="#0e1a25" stroke="${accent}" stroke-opacity=".28"/><text x="16" y="31" fill="${accent}" font-family="monospace" font-size="16">0${i+1}</text><text x="61" y="31" fill="#e6edf6" font-family="Arial,sans-serif" font-size="20">${esc(label)}</text></g>`).join("")}<text x="62" y="480" fill="#83909e" font-family="monospace" font-size="14">HARSHA VARDHAN / PROJECT PORTFOLIO</text></svg>`;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+};
+
 export const projects = [
 {
   "slug": "researchmind",
@@ -32,7 +46,7 @@ export const projects = [
     "SQLite",
     "RAG"
   ],
-  "images": [],
+  "images": [projectCover("RESEARCHMIND", "Research intelligence", "#a78bfa", ["Paper discovery","Hybrid retrieval","Evidence review"], "research")],
   "link": null,
   "github": "https://github.com/Harshavardhan3011/RESEARCHMIND",
   "year": 2026,
@@ -57,8 +71,8 @@ export const projects = [
     "AI",
     "Web APIs"
   ],
-  "images": [],
-  "link": null,
+  "images": [projectCover("JANASEVA AI", "Citizen services", "#38bdf8", ["Scheme search","Official sources","Citizen workspace"], "grid")],
+  "link": "https://frontend-alpha-five-81.vercel.app/",
   "github": "https://github.com/Harshavardhan3011/JANASEVA-AI",
   "year": 2026,
   "type": "AI / ML",
@@ -85,7 +99,7 @@ export const projects = [
     "Prisma",
     "Python"
   ],
-  "images": [],
+  "images": [projectCover("RiskLens AI", "Transaction risk", "#f59e0b", ["Risk assessment","Alert queue","Case audit"], "chart")],
   "link": null,
   "github": "https://github.com/Harshavardhan3011/Risklen-ai",
   "year": 2026,
@@ -112,7 +126,7 @@ export const projects = [
     "PostgreSQL",
     "Prisma"
   ],
-  "images": [],
+  "images": [projectCover("Dragon Up", "Gaming community", "#22c55e", ["Guild roster","Media hub","News & events"], "dragon")],
   "link": null,
   "github": "https://github.com/Harshavardhan3011/Dragon_community",
   "year": 2026,
@@ -138,7 +152,7 @@ export const projects = [
     "Flask",
     "SQLite"
   ],
-  "images": [],
+  "images": [projectCover("SkillGap Analyzer", "Career intelligence", "#2dd4bf", ["Resume skills","Role requirements","Learning roadmap"], "chart")],
   "link": null,
   "github": "https://github.com/Harshavardhan3011/skill_Gap_Analyzer",
   "year": 2026,
@@ -165,7 +179,7 @@ export const projects = [
     "Express",
     "Python"
   ],
-  "images": [],
+  "images": [projectCover("Student Placement Prediction", "Placement analytics", "#60a5fa", ["Registration","Interview","Prediction"], "chart")],
   "link": null,
   "github": "https://github.com/Harshavardhan3011/placement-prediction",
   "year": 2026,
@@ -192,7 +206,7 @@ export const projects = [
     "MongoDB",
     "Gemini"
   ],
-  "images": [],
+  "images": [projectCover("AI Mystery Room", "AI detective game", "#c084fc", ["Case generation","Clue discovery","Accusation"], "research")],
   "link": null,
   "github": "https://github.com/Harshavardhan3011/ai-mystery-room",
   "year": 2026,
@@ -219,7 +233,7 @@ export const projects = [
     "Gemini",
     "Twilio"
   ],
-  "images": [],
+  "images": [projectCover("MacroSnap", "Vision AI assistant", "#84cc16", ["Image input","AI interpretation","Message summary"], "grid")],
   "link": null,
   "github": "https://github.com/Harshavardhan3011/ai-chatbot",
   "year": 2026,
@@ -245,7 +259,7 @@ export const projects = [
     "TypeScript",
     "Tailwind CSS"
   ],
-  "images": [],
+  "images": [projectCover("NovaEdge Academy", "Academy platform", "#fb923c", ["Program tracks","Course catalog","Inquiry forms"], "grid")],
   "link": null,
   "github": "https://github.com/Harshavardhan3011/NovaEdge",
   "year": 2026,
@@ -271,7 +285,7 @@ export const projects = [
     "SQLite",
     "APScheduler"
   ],
-  "images": [],
+  "images": [projectCover("StudyBot Notifications", "Automation scheduler", "#22d3ee", ["Task planning","Scheduling","Notifications"], "grid")],
   "link": null,
   "github": "https://github.com/Harshavardhan3011/StudyBot_notifications",
   "year": 2026,
@@ -295,7 +309,7 @@ export const projects = [
     "Python",
     "Discord"
   ],
-  "images": [],
+  "images": [projectCover("Ryu Instagram Notify", "Social notifications", "#f472b6", ["Profile monitor","Media relay","Discord alerts"], "research")],
   "link": null,
   "github": "https://github.com/Harshavardhan3011/Ryu_insta_notify",
   "year": 2026,
@@ -321,7 +335,7 @@ export const projects = [
     "Discord.js",
     "SQLite"
   ],
-  "images": [],
+  "images": [projectCover("RUDRA Discord Bot", "Discord automation", "#818cf8", ["Command modules","Event handlers","Server tools"], "dragon")],
   "link": null,
   "github": "https://github.com/Harshavardhan3011/Rudrabot-god-mode",
   "year": 2026,
@@ -396,7 +410,7 @@ export const projects = [
       "Fully responsive layout",
     ],
     tech: ["React", "Tailwind CSS", "Vite"],
-    images: [portfolioImg],
+    images: [projectCover("Personal Portfolio Website", "Developer portfolio", "#a78bfa", ["Profile","Projects","Contact"], "grid")],
     link: null,
     github: "https://github.com/Harshavardhan3011/portfolio",
     year: 2025,
