@@ -29,6 +29,23 @@ const projectCover = (title, category, accent, modules, motif) => {
 };
 
 export const projects = [
+  {
+    slug: "ujwala",
+    title: "Ujwala Eco Site",
+    shortDesc: "An online storefront for handcrafted jute bags with interactive customization.",
+    desc: "A storefront for jute bags made by women artisans in Visakhapatnam, featuring product browsing, a bag design studio and bulk order paths.",
+    features: ["Product catalog and occasion browsing", "Interactive bag color customization", "Bag studio and bulk order entry points"],
+    tech: [],
+    images: [img("ujwala.jpg")],
+    link: "https://ujwala-eco-site.vercel.app/",
+    github: null,
+    year: 2026,
+    type: "Web App",
+    status: "In Progress",
+    featured: false,
+    emoji: "◆",
+    accentColor: "#e879a5",
+  },
 {
   "slug": "researchmind",
   "title": "RESEARCHMIND",
@@ -46,8 +63,8 @@ export const projects = [
     "SQLite",
     "RAG"
   ],
-  "images": [projectCover("RESEARCHMIND", "Research intelligence", "#a78bfa", ["Paper discovery","Hybrid retrieval","Evidence review"], "research")],
-  "link": null,
+  "images": [img("researchmind.jpg")],
+  "link": "https://researchmind-demo.onrender.com/",
   "github": "https://github.com/Harshavardhan3011/RESEARCHMIND",
   "year": 2026,
   "type": "AI / ML",
@@ -71,7 +88,7 @@ export const projects = [
     "AI",
     "Web APIs"
   ],
-  "images": [projectCover("JANASEVA AI", "Citizen services", "#38bdf8", ["Scheme search","Official sources","Citizen workspace"], "grid")],
+  "images": [img("janaseva.jpg")],
   "link": "https://frontend-alpha-five-81.vercel.app/",
   "github": "https://github.com/Harshavardhan3011/JANASEVA-AI",
   "year": 2026,
@@ -206,8 +223,8 @@ export const projects = [
     "MongoDB",
     "Gemini"
   ],
-  "images": [projectCover("AI Mystery Room", "AI detective game", "#c084fc", ["Case generation","Clue discovery","Accusation"], "research")],
-  "link": null,
+  "images": [img("mystery.jpg")],
+  "link": "https://client-eight-lyart-78.vercel.app/",
   "github": "https://github.com/Harshavardhan3011/ai-mystery-room",
   "year": 2026,
   "type": "AI / ML",
@@ -233,8 +250,8 @@ export const projects = [
     "Gemini",
     "Twilio"
   ],
-  "images": [projectCover("MacroSnap", "Vision AI assistant", "#84cc16", ["Image input","AI interpretation","Message summary"], "grid")],
-  "link": null,
+  "images": [img("macrosnap.jpg")],
+  "link": "https://ai-chatbot-7rbyqw79upwzteuamktwwq.streamlit.app/",
   "github": "https://github.com/Harshavardhan3011/ai-chatbot",
   "year": 2026,
   "type": "AI / ML",
@@ -362,8 +379,8 @@ export const projects = [
       "Deep links for every section",
     ],
     tech: ["React", "Vite", "Tailwind CSS", "Three.js", "React Three Fiber", "Drei", "GSAP", "Lenis"],
-    images: [portfolioImg],
-    link: "https://3-d-portfolio-zeta-seven.vercel.app/",
+    images: [img("portfolio-3d.jpg"), portfolioImg],
+    link: "https://harshavardhan.codxa-agency.online/",
     github: "https://github.com/Harshavardhan3011/3D_portfolio",
     year: 2025,
     type: "3D Portfolio",
