@@ -5,6 +5,8 @@ import GlassCard from "../components/ui/GlassCard";
 import NeonButton from "../components/ui/NeonButton";
 import MotionWrapper from "../components/animation/MotionWrapper";
 import { education } from "../data/education";
+import { Link } from "react-router-dom";
+import { projects } from "../data/projects";
 
 export default function About() {
   const [activeNode, setActiveNode] = useState(1);
@@ -44,7 +46,7 @@ export default function About() {
                     AI Full Stack Developer
                   </span>
                   <h3 className="text-xl font-bold font-mono text-white tracking-wide">
-                    V. Harsha Vardhan
+                    Vesalapu Harsha Vardhan
                   </h3>
                   <p className="text-xs text-gray-400 font-sans px-4">
                     Computer Science graduate building independent AI-powered and full-stack projects, with a focus on practical applications, reliable APIs and thoughtful interfaces.
@@ -74,15 +76,15 @@ export default function About() {
                 <ul className="text-xs space-y-3 font-mono text-gray-400">
                   <li className="flex justify-between border-b border-emerald-950/40 pb-1.5">
                     <span>STATUS:</span>
-                    <span className="text-emerald-400">AVAILABLE_FOR_PROJECTS</span>
+                    <span className="text-emerald-400">OPEN TO AI FULL STACK ROLES</span>
                   </li>
                   <li className="flex justify-between border-b border-emerald-950/40 pb-1.5">
                     <span>STACK:</span>
-                    <span className="text-emerald-400">REACT • PYTHON • AI</span>
+                    <span className="text-emerald-400">REACT • NODE.JS • PYTHON • AI</span>
                   </li>
                   <li className="flex justify-between">
                     <span>GRADUATION:</span>
-                    <span className="text-emerald-400">2026 (B.TECH CSE, 7.6 CGPA)</span>
+                    <span className="text-emerald-400">2026 · B.TECH CSE · 7.6 CGPA</span>
                   </li>
                 </ul>
               </GlassCard>
@@ -90,7 +92,7 @@ export default function About() {
           </div>
 
           {/* Hologram Timeline column (right) */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 space-y-6">
             <MotionWrapper delay={0.3} yOffset={25}>
               <GlassCard>
                 <div className="flex justify-between items-center border-b border-emerald-950/40 pb-4 mb-6">
@@ -147,6 +149,28 @@ export default function About() {
                     );
                   })}
                 </div>
+              </GlassCard>
+            </MotionWrapper>
+            <MotionWrapper delay={0.35} yOffset={25}>
+              <GlassCard>
+                <h4 className="text-xs font-mono text-emerald-400 uppercase tracking-widest mb-4">// DEVELOPMENT_JOURNEY</h4>
+                <h3 className="text-lg font-bold text-white mb-2">Building practical AI products</h3>
+                <p className="text-sm text-gray-300 leading-relaxed">I am a 2026 Computer Science graduate from Visakhapatnam pursuing AI full stack development. I build and publish independent projects on GitHub, combining frontend engineering, backend APIs, databases, and AI integrations to solve practical problems.</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
+                  <div className="border border-emerald-900/60 rounded-lg p-3"><p className="text-xs text-emerald-400 font-mono">AI &amp; Research</p><p className="text-xs text-gray-400 mt-1">RAG, Gemini, document analysis and evidence-based research workflows.</p></div>
+                  <div className="border border-emerald-900/60 rounded-lg p-3"><p className="text-xs text-emerald-400 font-mono">Full Stack Systems</p><p className="text-xs text-gray-400 mt-1">React, Next.js, Node.js, Python APIs and relational databases.</p></div>
+                </div>
+                <p className="text-xs text-gray-400 mt-4">{projects.length} showcased projects across completed work and ongoing development.</p>
+                <Link to="/projects" className="inline-block text-emerald-400 text-sm font-bold mt-3 hover:underline">Explore my projects</Link>
+              </GlassCard>
+            </MotionWrapper>
+            <MotionWrapper delay={0.4} yOffset={25}>
+              <GlassCard>
+                <h4 className="text-xs font-mono text-emerald-400 uppercase tracking-widest mb-4">// COMMUNITY &amp; LEARNING</h4>
+                <h3 className="text-sm font-bold text-white">Future Makers Hub — Founding Cohort 2026</h3>
+                <p className="text-xs text-gray-400 mt-2">Community Team · Volunteer appointment · Aug 2026 – Feb 2027</p>
+                <p className="text-sm text-gray-300 mt-3 leading-relaxed">Continuous learning through AI project workshops, cloud and DevOps training, Python, SQL and web development courses.</p>
+                <Link to="/resume" className="inline-block text-emerald-400 text-sm font-bold mt-3 hover:underline">View experience and certifications</Link>
               </GlassCard>
             </MotionWrapper>
           </div>
