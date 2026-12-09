@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { zoroGifs, animeGifs } from "../data/mediaAssets";
 import MotionWrapper from "../components/animation/MotionWrapper";
@@ -26,31 +26,15 @@ const QUICK_CARDS = [
   { icon: "🚀", title: "Project Missions", desc: "AI · Full Stack · Automation", path: "/projects", color: "#a78bfa", border: "border-violet-500/30" },
   { icon: "🎮", title: "Gaming Arena", desc: "Free Fire · Horror · Ghost", path: "/gaming", color: "#f97316", border: "border-orange-500/30" },
   { icon: "📄", title: "Resume Scanner", desc: "Education · Skills · Download", path: "/resume", color: "#fbbf24", border: "border-yellow-500/30" },
-];
-
-/* ── Cyber Control Center ────────────────────────────────────── */
-const DASHBOARD_ITEMS = [
-  { icon: "👤", label: "Profile Loaded", status: "ACTIVE", color: "#00ff88" },
-  { icon: "🧠", label: "Skill Matrix", status: "SKILLS", color: "#06b6d4" },
-  { icon: "🚀", label: "Projects", status: `${projects.length} TRACKED`, color: "#a78bfa" },
-  { icon: "🎮", label: "Gaming Arena", status: "ONLINE", color: "#f97316" },
-  { icon: "📄", label: "Resume Scanner", status: "READY", color: "#fbbf24" },
-  { icon: "📩", label: "Contact Terminal", status: "LIVE", color: "#34d399" },
+  { icon: "📩", title: "Contact Terminal", desc: "Connect · Opportunities", path: "/contact", color: "#34d399", border: "border-emerald-500/30" },
 ];
 
 export default function Home() {
   const [bgIdx, setBgIdx] = useState(0);
-  const [ticker, setTicker] = useState(0);
 
   // Cycle Zoro GIF background
   useEffect(() => {
     const t = setInterval(() => setBgIdx(i => (i + 1) % zoroGifs.length), 9000);
-    return () => clearInterval(t);
-  }, []);
-
-  // Ticker for dashboard counter animation
-  useEffect(() => {
-    const t = setInterval(() => setTicker(i => i + 1), 1200);
     return () => clearInterval(t);
   }, []);
 
@@ -331,68 +315,6 @@ export default function Home() {
       </section>
 
       {/* ═══════════════════════════════════════════
-          CYBER CONTROL CENTER
-      ═══════════════════════════════════════════ */}
-      <section className="relative z-10 py-20 px-4 sm:px-6 overflow-x-hidden">
-        <div className="max-w-6xl mx-auto">
-          <MotionWrapper delay={0.1} yOffset={20}>
-            <div className="text-center mb-10">
-              <span className="font-mono text-[8px] text-emerald-500 uppercase tracking-widest block mb-2">
-                // CYBER_CONTROL_CENTER
-              </span>
-              <h2 className="font-orbitron text-3xl md:text-4xl font-black">
-                <span className="text-white">SYSTEM</span>{" "}
-                <span className="text-emerald-400">DASHBOARD</span>
-              </h2>
-            </div>
-          </MotionWrapper>
-
-          {/* Dashboard grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            {DASHBOARD_ITEMS.map((item, i) => (
-              <MotionWrapper key={item.label} delay={0.05 * i} yOffset={15}>
-                <div
-                  className="relative p-4 rounded-xl text-center"
-                  style={{
-                    background: "rgba(6,21,13,0.55)",
-                    border: `1px solid ${item.color}22`,
-                    backdropFilter: "blur(10px)",
-                  }}
-                >
-                  <div className="text-2xl mb-2">{item.icon}</div>
-                  <div className="font-mono text-[7px] text-gray-400 uppercase tracking-wider mb-1">{item.label}</div>
-                  <div className="font-mono text-[8px] font-bold" style={{ color: item.color }}>
-                    {item.status}
-                  </div>
-                  {/* Animated dot */}
-                  <div
-                    className="absolute top-2 right-2 w-1.5 h-1.5 rounded-full"
-                    style={{ background: item.color, animation: `breatheGlow ${1.5 + i * 0.2}s ease-in-out infinite` }}
-                  />
-                </div>
-              </MotionWrapper>
-            ))}
-          </div>
-
-          {/* HUD bottom bar */}
-          <div
-            className="mt-4 px-5 py-3 rounded-xl font-mono text-[9px] text-emerald-500/70 uppercase tracking-widest flex flex-wrap justify-center gap-4"
-            style={{
-              background: "rgba(6,21,13,0.3)",
-              border: "1px solid rgba(0,255,136,0.08)",
-            }}
-          >
-            <span>🌐 VERCEL_DEPLOYED</span>
-            <span>⚡ VITE_7.x</span>
-            <span>⚛️ REACT_19</span>
-            <span>🎨 TAILWIND_v3</span>
-            <span>🧊 THREE.JS</span>
-            <span>🕹️ GAMING_MODULE_ACTIVE</span>
-          </div>
-        </div>
-      </section>
-
-      {/* ═══════════════════════════════════════════
           QUICK IDENTITY CARDS
       ═══════════════════════════════════════════ */}
       <section className="relative z-10 py-12 px-4 sm:px-6 overflow-x-hidden">
@@ -401,8 +323,9 @@ export default function Home() {
             <p className="font-mono text-[8px] text-emerald-500 uppercase tracking-widest text-center mb-8">
               // WORLD_HUB
             </p>
+            <h2 className="font-orbitron text-3xl md:text-4xl font-black text-center mb-8">World <span className="text-emerald-400">Hub</span></h2>
           </MotionWrapper>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
             {QUICK_CARDS.map((card, i) => (
               <MotionWrapper key={card.title} delay={0.08 * i} yOffset={20}>
                 <HoverTilt>
