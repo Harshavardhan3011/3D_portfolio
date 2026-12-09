@@ -1,16 +1,18 @@
-// src/data/projects.js
-import hrms1 from "../assets/HRMS1.jpg";
-import hrms2 from "../assets/HRMS2.jpg";
-import hrms3 from "../assets/HRMS3.jpg";
-import hrms4 from "../assets/HRMS4.jpg";
-import hrms5 from "../assets/HRMS5.jpg";
-import hrms6 from "../assets/HRMS6.jpg";
-import hrms7 from "../assets/HRMS7.jpg";
-import portfolioImg from "../assets/portfolioimg.png";
-import group1 from "../pages/group1.png";
-import group2 from "../pages/group2.png";
-import todo1 from "../layout/Layout-cards/Images/Todo1.png";
-import todo2 from "../layout/Layout-cards/Images/Todo2.png";
+﻿// src/data/projects.js
+// Images live in public/assets/projects so they're served as-is.
+const img = (name) => `/assets/projects/${name}`;
+const hrms1 = img("HRMS1.jpg");
+const hrms2 = img("HRMS2.jpg");
+const hrms3 = img("HRMS3.jpg");
+const hrms4 = img("HRMS4.jpg");
+const hrms5 = img("HRMS5.jpg");
+const hrms6 = img("HRMS6.jpg");
+const hrms7 = img("HRMS7.jpg");
+const portfolioImg = img("portfolioimg.png");
+const group1 = img("group1.png");
+const group2 = img("group2.png");
+const todo1 = img("Todo1.png");
+const todo2 = img("Todo2.png");
 
 export const projects = [
 {
@@ -333,19 +335,19 @@ export const projects = [
   {
     slug: "3d-portfolio",
     title: "3D Gamer × Developer Portfolio",
-    shortDesc: "Premium 3D animated portfolio with gamer identity, skill matrix, gaming arena, and hologram design.",
-    desc: "A premium 3D animated gamer × developer portfolio website combining developer identity, gamer personality, anime-inspired visuals, interactive skill matrix, project missions, resume scanner, and gaming arena.",
+    shortDesc: "A scroll-driven WebGL journey: one 3D world that reshapes itself as you move through every section.",
+    desc: "This site. A single continuous scroll experience where a live Three.js world — a crystal core orbited by three blade-like light rings — morphs, recolours and warps in sync with each section, layered under GSAP-choreographed content.",
     features: [
-      "Cinematic 3D hero with profile hologram",
-      "Interactive Skill Matrix with orb nodes",
-      "Gaming Arena with Free Fire MP4 clips",
-      "Project Missions with modal details",
-      "Resume Scanner with education timeline",
-      "Contact Terminal with command-style UX",
-      "Real Zoro / Anime GIF asset integration",
-      "Responsive PC + Mobile UI",
+      "Sliced-screen cinematic intro",
+      "Scroll-synced 3D world with bloom post-processing",
+      "Skill globe rendered inside the scene",
+      "Pinned horizontal project gallery with 3D card rotation",
+      "Scroll-rotated 3D game carousel with a clip player",
+      "Lenis smooth scrolling + GSAP ScrollTrigger",
+      "Lighter rendering path for mobile devices",
+      "Deep links for every section",
     ],
-    tech: ["React", "Vite", "Tailwind CSS", "Three.js", "React Three Fiber", "Drei", "Framer Motion", "GSAP"],
+    tech: ["React", "Vite", "Tailwind CSS", "Three.js", "React Three Fiber", "Drei", "GSAP", "Lenis"],
     images: [portfolioImg],
     link: "https://3-d-portfolio-zeta-seven.vercel.app/",
     github: "https://github.com/Harshavardhan3011/3D_portfolio",
