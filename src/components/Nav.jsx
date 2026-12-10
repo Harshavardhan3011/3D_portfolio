@@ -1,5 +1,5 @@
-﻿import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+﻿import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { SECTIONS } from "../experience/sections";
 import { gsap, ScrollTrigger, scrollToSection, startScroll, stopScroll } from "../experience/smoothScroll";
 import { useUI } from "../store/useUI";
@@ -10,11 +10,12 @@ const LINKS = SECTIONS.filter((s) => s.id !== "hero");
 
 export default function Nav() {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const bar = useRef(null);
   const header = useRef(null);
   const menu = useRef(null);
   const inner = useRef(null);
-  const wasOpen = useRef(false);
+  const pendingSection = useRef(null);
   const [open, setOpen] = useState(false);
   const active = useUI((s) => s.active);
   const setActive = useUI((s) => s.setActive);
@@ -52,24 +53,47 @@ export default function Nav() {
     gsap.fromTo(inner.current, { yPercent: -100, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 1, ease: "expo.out", delay: 0.6 });
   }, [introDone]);
 
-  useEffect(() => {
-    if (open && menu.current) {
-      wasOpen.current = true;
-      stopScroll();
+  useLayoutEffect(() => {
+    if (!open) {
+      const section = pendingSection.current;
+      pendingSection.current = null;
+      if (section) scrollToSection(section);
+      return;
+    }
+
+    stopScroll();
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    closeOnDesktop();
+    const animation = gsap.context(() => {
       gsap.fromTo(menu.current, { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 0.7, ease: "expo.inOut" });
       gsap.fromTo(menu.current.querySelectorAll(".m-link"), { yPercent: 110 }, { yPercent: 0, duration: 0.8, ease: "expo.out", stagger: 0.05, delay: 0.25 });
-    } else if (wasOpen.current) {
-      wasOpen.current = false;
+    }, menu.current);
+
+    return () => {
+      animation.revert();
+      desktop.removeEventListener("change", closeOnDesktop);
       startScroll();
-    }
+    };
   }, [open]);
 
   const go = (section) => (e) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
-    setOpen(false);
-    navFlags.skipRouteScroll = true;
-    navigate(section.path);
-    scrollToSection(section.id);
+    if (pathname !== section.path) {
+      navFlags.skipRouteScroll = true;
+      navigate(section.path);
+    }
+    if (open) {
+      // Scroll after the menu has closed and released the page scroll lock.
+      pendingSection.current = section.id;
+      setOpen(false);
+    } else {
+      scrollToSection(section.id);
+    }
   };
 
   return (
@@ -123,6 +147,7 @@ export default function Nav() {
               onClick={() => setOpen((o) => !o)}
               className="relative z-[70] grid h-10 w-10 place-items-center rounded-full border border-white/15 lg:hidden"
               aria-expanded={open}
+              aria-controls={open ? "mobile-navigation" : undefined}
               aria-label={open ? "Close menu" : "Open menu"}
             >
               <span className={`absolute h-px w-4 bg-ink transition-transform duration-300 ${open ? "rotate-45" : "-translate-y-[3px]"}`} />
@@ -134,7 +159,13 @@ export default function Nav() {
       </header>
 
       {open && (
-        <div ref={menu} className="fixed inset-0 z-[45] flex flex-col justify-between bg-[#060a08] px-6 pb-10 pt-28 lg:hidden">
+        <nav
+          ref={menu}
+          id="mobile-navigation"
+          aria-label="Mobile navigation"
+          data-lenis-prevent
+          className="fixed inset-0 z-[45] flex flex-col justify-between gap-6 overflow-y-auto overscroll-contain bg-[#060a08] px-6 pb-10 pt-28 lg:hidden"
+        >
           <ul className="space-y-2">
             {LINKS.map((s, i) => (
               <li key={s.id} className="line-mask block">
@@ -145,10 +176,10 @@ export default function Nav() {
               </li>
             ))}
           </ul>
-          <a href={resumeData.pdfPath} target="_blank" rel="noreferrer" className="btn-primary self-start">
+          <a href={resumeData.pdfPath} target="_blank" rel="noreferrer" className="btn-primary shrink-0 self-start">
             Download resume
           </a>
-        </div>
+        </nav>
       )}
     </>
   );
