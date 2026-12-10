@@ -13,25 +13,21 @@ export default function Skills() {
 
   useGsap(root, () => {
     gsap.utils.toArray(".skill-group").forEach((group) => {
-      const tl = gsap.timeline({ scrollTrigger: { trigger: group, start: "top 85%" } });
-      tl.from(group.querySelectorAll(".skill-row"), {
+      gsap.from(group.querySelectorAll(".skill-row"), {
+        scrollTrigger: { trigger: group, start: "top 85%" },
         autoAlpha: 0,
         x: -30,
         duration: 0.8,
         ease: "power3.out",
-        stagger: 0.06,
-      }).from(
-        group.querySelectorAll(".skill-bar"),
-        { scaleX: 0, duration: 1.2, ease: "expo.out", stagger: 0.06 },
-        0.15
-      );
+        stagger: { amount: 0.4 },
+      });
     });
   });
 
   return (
     <section ref={root} data-section="skills" id="skills" className="relative py-28 md:py-44">
       <div className="container-x">
-        <div className="lg:w-[52%]">
+        <div className="lg:w-[62%]">
           <SectionHead index="02" label="Arsenal" title={["Tools I fight", "with every day."]}>
             <p className="lede max-w-lg">
               A front-end core sharpened on real projects, backed by programming fundamentals,
@@ -49,17 +45,9 @@ export default function Skills() {
                 </div>
                 <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
                   {g.items.map((s) => (
-                    <li key={s.name} className="skill-row group" title={s.desc}>
-                      <div className="mb-2 flex items-baseline justify-between">
-                        <span className="text-[15px] font-medium">{s.name}</span>
-                        <span className="font-mono text-[11px] text-mute">{s.level}%</span>
-                      </div>
-                      <div className="h-[3px] overflow-hidden rounded-full bg-white/10">
-                        <div
-                          className="skill-bar h-full origin-left rounded-full bg-gradient-to-r from-jade-deep to-jade"
-                          style={{ width: `${s.level}%` }}
-                        />
-                      </div>
+                    <li key={s.name} className="skill-row">
+                      <span className="text-[15px] font-medium">{s.name}</span>
+                      <p className="mt-1 text-sm leading-relaxed text-mute">{s.desc}</p>
                     </li>
                   ))}
                 </ul>
